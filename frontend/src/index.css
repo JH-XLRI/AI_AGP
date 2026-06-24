@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.agp-input {
+  @apply w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-accent-500;
+}
+
+.agp-primary-btn {
+  @apply bg-navy-900 hover:bg-navy-700 text-white text-sm font-medium rounded-lg px-5 py-2.5 transition-colors;
+}

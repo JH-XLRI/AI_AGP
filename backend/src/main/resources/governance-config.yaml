@@ -1,0 +1,52 @@
+# =====================================================================
+# GOVERNANCE CONFIGURATION — Client: "Demo Corp" (default demo profile)
+# =====================================================================
+# Per Section 9.3 of the spec: one plugin binary, different rules per client.
+# Swap this file (e.g. hdfc_bank_governance.yaml, pfizer_governance.yaml) and
+# restart — NO code changes — to serve a different client with entirely
+# different thresholds, reviewers, and compliance templates.
+# =====================================================================
+
+client:
+  name: "Demo Corp"
+  industry: "General Enterprise"
+  compliance_template: "EU_AI_ACT"   # EU_AI_ACT | RBI | HIPAA | FDA_21_CFR_PART_11
+
+risk_thresholds:
+  financial:
+    high_amount_inr: 1000000      # > ₹10,00,000 (10L) => HIGH
+    medium_amount_inr: 300000     # > ₹3,00,000  => MEDIUM
+  vendor:
+    new_vendor_risk_level: "MEDIUM"
+    new_vendor_with_missing_docs_risk_level: "HIGH"
+  documentation:
+    missing_docs_risk_level: "MEDIUM"
+
+# Weights used by the Semantic Judge (Component 3B) when scoring the four
+# risk dimensions. Banking clients weight reversibility higher; pharma
+# clients weight regulatory footprint higher, etc.
+semantic_judge_weights:
+  reversibility: 0.30
+  exposure: 0.25
+  behavioral_novelty: 0.20
+  regulatory_footprint: 0.25
+
+decision_validator:
+  suboptimal_threshold_pct: 15    # alternative scoring 15%+ higher => block
+
+approval_routing:
+  HIGH: "Finance Manager"
+  MEDIUM: "Team Lead"
+  LOW: "Auto-Approved"
+
+pii_fields_to_scrub:
+  - "account_number"
+  - "pan"
+  - "aadhaar"
+  - "bank_account"
+  - "credit_card"
+
+audit:
+  retention_period: "6 months + 3 years recommended (EU AI Act Art. 12 minimum)"
+  hash_algorithm: "SHA-256"
+  storage_tier_demo: "H2 in-memory (simulates WORM sealing via record_hash)"
